@@ -1,0 +1,8 @@
+{
+  "name": "Hassan Ahmed",
+  "description": "An avant-garde fashion maison featuring a bespoke AI stylist, curated archives, and a world-class minimalist aesthetic.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

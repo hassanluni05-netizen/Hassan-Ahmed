@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hassan Online Store | Exclusive Haute Couture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@100;200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --accent: #d4af37; /* Muted Gold */
+            --bg-primary: #fdfcfb;
+            --text-primary: #1a1a1a;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            cursor: none;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+        }
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .premium-blur {
+            backdrop-filter: blur(24px);
+            background: rgba(253, 252, 251, 0.75);
+        }
+        
+        /* Custom Cursor */
+        #cursor-dot, #cursor-ring {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease-out, opacity 0.3s ease;
+        }
+        #cursor-dot {
+            width: 5px;
+            height: 5px;
+            background-color: var(--text-primary);
+            border-radius: 50%;
+        }
+        #cursor-ring {
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(26, 26, 26, 0.15);
+            border-radius: 50%;
+            margin-left: -20px;
+            margin-top: -20px;
+        }
+        .cursor-hover #cursor-ring {
+            transform: scale(1.6);
+            background: rgba(212, 175, 55, 0.05);
+            border-color: var(--accent);
+        }
+
+        /* Cinematic Animations */
+        @keyframes reveal {
+            from { clip-path: inset(100% 0 0 0); opacity: 0; transform: translateY(20px); }
+            to { clip-path: inset(0 0 0 0); opacity: 1; transform: translateY(0); }
+        }
+        .animate-reveal {
+            animation: reveal 1.8s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        @keyframes letter-spacing-hero {
+            from { letter-spacing: -0.2em; opacity: 0; filter: blur(10px); }
+            to { letter-spacing: 0.2em; opacity: 1; filter: blur(0px); }
+        }
+        .animate-hero-text {
+            animation: letter-spacing-hero 2.5s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+
+        /* Gold gradient for premium look */
+        .text-gold {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border {
+            border-image: linear-gradient(to right, #bf953f, #fcf6ba, #aa771c) 1;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .shadow-premium {
+            box-shadow: 0 40px 100px -20px rgba(0,0,0,0.08);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0"
+  }
+}
+</script>
+</head>
+<body class="antialiased overflow-x-hidden">
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring"></div>
+    <div id="root"></div>
+    
+    <script>
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        document.addEventListener('mousemove', (e) => {
+            dot.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+            ring.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+        });
+        document.addEventListener('mousedown', () => ring.style.transform += ' scale(0.8)');
+        document.addEventListener('mouseup', () => ring.style.transform = ring.style.transform.replace(' scale(0.8)', ''));
+        
+        document.addEventListener('mouseover', (e) => {
+            if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.closest('button') || e.target.closest('a')) {
+                document.body.classList.add('cursor-hover');
+            }
+        });
+        document.addEventListener('mouseout', (e) => {
+            if (e.target.tagName === 'BUTTON' || e.target.tagName === 'A' || e.target.closest('button') || e.target.closest('a')) {
+                document.body.classList.remove('cursor-hover');
+            }
+        });
+    </script>
+</body>
+</html>
